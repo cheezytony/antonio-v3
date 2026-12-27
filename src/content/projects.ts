@@ -313,7 +313,7 @@ export const PROJECTS: Array<Project> = [
     screenshots: [
       'https://res.cloudinary.com/cheezytony/image/upload/v1774353616/Portfolio/apchxjov4pmxrho3m1x0_cgrhwx.webp',
     ],
-    url: ['https://fluxhublegal.com'],
+    url: ['https://fluxhub-legal.vercel.app/'],
     client: {
       name: 'Fluxhub Legal',
     },
