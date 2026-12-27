@@ -17,7 +17,10 @@ import { Route as _homeMySocialsRouteImport } from './routes/__home/my-socials'
 import { Route as _homeMyProjectsRouteImport } from './routes/__home/my-projects'
 import { Route as _homeMyBioRouteImport } from './routes/__home/my-bio'
 import { Route as _homeGamingRouteImport } from './routes/__home/gaming'
+import { Route as _homeCoverLetterRouteImport } from './routes/__home/cover-letter'
 import { Route as _homeContactMeRouteImport } from './routes/__home/contact-me'
+import { Route as _homeWritingIndexRouteImport } from './routes/__home/writing.index'
+import { Route as _homeWritingSlugRouteImport } from './routes/__home/writing.$slug'
 
 const _homeRouteRoute = _homeRouteRouteImport.update({
   id: '/__home',
@@ -58,24 +61,43 @@ const _homeGamingRoute = _homeGamingRouteImport.update({
   path: '/gaming',
   getParentRoute: () => _homeRouteRoute,
 } as any)
+const _homeCoverLetterRoute = _homeCoverLetterRouteImport.update({
+  id: '/cover-letter',
+  path: '/cover-letter',
+  getParentRoute: () => _homeRouteRoute,
+} as any)
 const _homeContactMeRoute = _homeContactMeRouteImport.update({
   id: '/contact-me',
   path: '/contact-me',
+  getParentRoute: () => _homeRouteRoute,
+} as any)
+const _homeWritingIndexRoute = _homeWritingIndexRouteImport.update({
+  id: '/writing/',
+  path: '/writing/',
+  getParentRoute: () => _homeRouteRoute,
+} as any)
+const _homeWritingSlugRoute = _homeWritingSlugRouteImport.update({
+  id: '/writing/$slug',
+  path: '/writing/$slug',
   getParentRoute: () => _homeRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof _homeIndexRoute
   '/contact-me': typeof _homeContactMeRoute
+  '/cover-letter': typeof _homeCoverLetterRoute
   '/gaming': typeof _homeGamingRoute
   '/my-bio': typeof _homeMyBioRoute
   '/my-projects': typeof _homeMyProjectsRoute
   '/my-socials': typeof _homeMySocialsRoute
   '/my-stack': typeof _homeMyStackRoute
   '/timeline': typeof _homeTimelineRoute
+  '/writing/$slug': typeof _homeWritingSlugRoute
+  '/writing/': typeof _homeWritingIndexRoute
 }
 export interface FileRoutesByTo {
   '/contact-me': typeof _homeContactMeRoute
+  '/cover-letter': typeof _homeCoverLetterRoute
   '/gaming': typeof _homeGamingRoute
   '/my-bio': typeof _homeMyBioRoute
   '/my-projects': typeof _homeMyProjectsRoute
@@ -83,11 +105,14 @@ export interface FileRoutesByTo {
   '/my-stack': typeof _homeMyStackRoute
   '/timeline': typeof _homeTimelineRoute
   '/': typeof _homeIndexRoute
+  '/writing/$slug': typeof _homeWritingSlugRoute
+  '/writing': typeof _homeWritingIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/__home': typeof _homeRouteRouteWithChildren
   '/__home/contact-me': typeof _homeContactMeRoute
+  '/__home/cover-letter': typeof _homeCoverLetterRoute
   '/__home/gaming': typeof _homeGamingRoute
   '/__home/my-bio': typeof _homeMyBioRoute
   '/__home/my-projects': typeof _homeMyProjectsRoute
@@ -95,21 +120,27 @@ export interface FileRoutesById {
   '/__home/my-stack': typeof _homeMyStackRoute
   '/__home/timeline': typeof _homeTimelineRoute
   '/__home/': typeof _homeIndexRoute
+  '/__home/writing/$slug': typeof _homeWritingSlugRoute
+  '/__home/writing/': typeof _homeWritingIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/contact-me'
+    | '/cover-letter'
     | '/gaming'
     | '/my-bio'
     | '/my-projects'
     | '/my-socials'
     | '/my-stack'
     | '/timeline'
+    | '/writing/$slug'
+    | '/writing/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/contact-me'
+    | '/cover-letter'
     | '/gaming'
     | '/my-bio'
     | '/my-projects'
@@ -117,10 +148,13 @@ export interface FileRouteTypes {
     | '/my-stack'
     | '/timeline'
     | '/'
+    | '/writing/$slug'
+    | '/writing'
   id:
     | '__root__'
     | '/__home'
     | '/__home/contact-me'
+    | '/__home/cover-letter'
     | '/__home/gaming'
     | '/__home/my-bio'
     | '/__home/my-projects'
@@ -128,6 +162,8 @@ export interface FileRouteTypes {
     | '/__home/my-stack'
     | '/__home/timeline'
     | '/__home/'
+    | '/__home/writing/$slug'
+    | '/__home/writing/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -192,6 +228,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof _homeGamingRouteImport
       parentRoute: typeof _homeRouteRoute
     }
+    '/__home/cover-letter': {
+      id: '/__home/cover-letter'
+      path: '/cover-letter'
+      fullPath: '/cover-letter'
+      preLoaderRoute: typeof _homeCoverLetterRouteImport
+      parentRoute: typeof _homeRouteRoute
+    }
     '/__home/contact-me': {
       id: '/__home/contact-me'
       path: '/contact-me'
@@ -199,11 +242,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof _homeContactMeRouteImport
       parentRoute: typeof _homeRouteRoute
     }
+    '/__home/writing/': {
+      id: '/__home/writing/'
+      path: '/writing'
+      fullPath: '/writing/'
+      preLoaderRoute: typeof _homeWritingIndexRouteImport
+      parentRoute: typeof _homeRouteRoute
+    }
+    '/__home/writing/$slug': {
+      id: '/__home/writing/$slug'
+      path: '/writing/$slug'
+      fullPath: '/writing/$slug'
+      preLoaderRoute: typeof _homeWritingSlugRouteImport
+      parentRoute: typeof _homeRouteRoute
+    }
   }
 }
 
 interface _homeRouteRouteChildren {
   _homeContactMeRoute: typeof _homeContactMeRoute
+  _homeCoverLetterRoute: typeof _homeCoverLetterRoute
   _homeGamingRoute: typeof _homeGamingRoute
   _homeMyBioRoute: typeof _homeMyBioRoute
   _homeMyProjectsRoute: typeof _homeMyProjectsRoute
@@ -211,10 +269,13 @@ interface _homeRouteRouteChildren {
   _homeMyStackRoute: typeof _homeMyStackRoute
   _homeTimelineRoute: typeof _homeTimelineRoute
   _homeIndexRoute: typeof _homeIndexRoute
+  _homeWritingSlugRoute: typeof _homeWritingSlugRoute
+  _homeWritingIndexRoute: typeof _homeWritingIndexRoute
 }
 
 const _homeRouteRouteChildren: _homeRouteRouteChildren = {
   _homeContactMeRoute: _homeContactMeRoute,
+  _homeCoverLetterRoute: _homeCoverLetterRoute,
   _homeGamingRoute: _homeGamingRoute,
   _homeMyBioRoute: _homeMyBioRoute,
   _homeMyProjectsRoute: _homeMyProjectsRoute,
@@ -222,6 +283,8 @@ const _homeRouteRouteChildren: _homeRouteRouteChildren = {
   _homeMyStackRoute: _homeMyStackRoute,
   _homeTimelineRoute: _homeTimelineRoute,
   _homeIndexRoute: _homeIndexRoute,
+  _homeWritingSlugRoute: _homeWritingSlugRoute,
+  _homeWritingIndexRoute: _homeWritingIndexRoute,
 }
 
 const _homeRouteRouteWithChildren = _homeRouteRoute._addFileChildren(

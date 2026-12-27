@@ -9,12 +9,16 @@ interface RegisterPageSeoOptions {
   themeColor?: string;
   pathname?: string;
   links?: AnyRouteMatch['links'];
+  /** Set to 'noindex, nofollow' to keep a page out of search results. */
+  robots?: string;
 }
 
 const DEFAULTS = {
   TITLE: 'Chimezie Antonio Okoro',
-  DESCRIPTION: 'Digital Alchemist, gaming specialist and son of Christ',
-  KEYWORDS: 'software engineer, developer, gamer, christian',
+  DESCRIPTION:
+    'Senior software engineer, 8+ years. Fintech and insurtech backends, design systems and interfaces that hold up under load.',
+  KEYWORDS:
+    'software engineer, backend engineer, fintech, node.js, nestjs, typescript, react, postgresql, design engineer',
   SCREENSHOT: '/images/thumbnail.png',
   THEMECOLOR: colors.theme.red.value,
 } as const;
@@ -64,7 +68,7 @@ export function registerPageSeo(
     { name: 'author', content: 'Antonio Chimezie Okoro' },
     { name: 'format-detection', content: 'telephone=no' },
     { name: 'theme-color', content: themeColor },
-    // { name: 'robots', content: 'index, follow' },
+    { name: 'robots', content: options.robots ?? 'index, follow' },
   ];
 
   if (keywords.length) {
